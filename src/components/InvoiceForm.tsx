@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import FormField from "./FormField";
 import ErrorBanner from "./ErrorBanner";
-import type { Invoice } from "../types/invoice";
+import type { Invoice, InvoiceInput } from "../types/invoice";
 
 type Item = { name: string; quantity: string; price: string };
 
@@ -9,7 +9,7 @@ const emptyItem: Item = { name: "", quantity: "1", price: "" };
 
 type Props = {
   onClose: () => void;
-  onSave: (invoice: Invoice, onSuccess: () => void) => void;
+  onSave: (data: InvoiceInput, onSuccess: () => void) => void;
   invoice?: Invoice;
   error?: string | null;
   isSaving?: boolean;
@@ -66,12 +66,6 @@ function clearDraft() {
   } catch (error) {
     console.warn("Could not clear the draft", error);
   }
-}
-
-function genId() {
-  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const r = () => letters[Math.floor(Math.random() * 26)];
-  return `${r()}${r()}${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
 export default function InvoiceForm({
@@ -176,7 +170,7 @@ export default function InvoiceForm({
     return Object.keys(e).length === 0;
   }
 
-  function build(status: Invoice["status"]): Invoice {
+  function build(status: Invoice["status"]): InvoiceInput {
     const created = form.invoiceDate || new Date().toISOString().slice(0, 10);
     const due = new Date(created);
     due.setDate(due.getDate() + Number(form.paymentTerms));
@@ -189,7 +183,6 @@ export default function InvoiceForm({
     }));
 
     return {
-      id: invoice?.id ?? genId(),
       createdAt: created,
       paymentDue: due.toISOString().slice(0, 10),
       description: form.description,
@@ -271,7 +264,7 @@ export default function InvoiceForm({
             {invoice ? (
               <>
                 Edit <span className="text-muted-2">#</span>
-                {invoice.id}
+                {invoice.invoiceNumber}
               </>
             ) : (
               "New Invoice"

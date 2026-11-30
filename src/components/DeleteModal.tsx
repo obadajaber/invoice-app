@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import ErrorBanner from "./ErrorBanner";
 
 type Props = {
-  invoiceId: string;
+  invoiceNumber: string;
   onCancel: () => void;
   onConfirm: () => void;
   error?: string | null;
@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default function DeleteModal({
-  invoiceId,
+  invoiceNumber,
   onCancel,
   onConfirm,
   error,
@@ -43,7 +43,7 @@ export default function DeleteModal({
         </h2>
 
         <p className="mt-2 text-muted-2 md:mt-3">
-          Are you sure you want to delete invoice #{invoiceId}? This action
+          Are you sure you want to delete invoice #{invoiceNumber}? This action
           cannot be undone.
         </p>
 

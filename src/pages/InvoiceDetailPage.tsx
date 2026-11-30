@@ -138,7 +138,7 @@ export default function InvoiceDetailPage() {
 
       {showDelete && (
         <DeleteModal
-          invoiceId={invoice.id}
+          invoiceNumber={invoice.invoiceNumber}
           onCancel={handleCloseDelete}
           error={
             deleteInvoice.isError
@@ -168,12 +168,15 @@ export default function InvoiceDetailPage() {
           }
           isSaving={updateInvoice.isPending}
           onSave={(updated, clearDraft) => {
-            updateInvoice.mutate(updated, {
-              onSuccess: () => {
-                clearDraft();
-                setShowEdit(false);
+            updateInvoice.mutate(
+              { ...invoice, ...updated },
+              {
+                onSuccess: () => {
+                  clearDraft();
+                  setShowEdit(false);
+                },
               },
-            });
+            );
           }}
         />
       )}

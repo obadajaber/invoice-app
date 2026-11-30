@@ -31,7 +31,7 @@ export default function InvoiceInfo({ invoice }: { invoice: Invoice }) {
         <div>
           <h2 className="text-[15px] font-bold dark:text-white">
             <span className="text-muted-2">#</span>
-            {invoice.id}
+            {invoice.invoiceNumber}
           </h2>
           <p className="mt-1 text-muted-2">{invoice.description}</p>
         </div>

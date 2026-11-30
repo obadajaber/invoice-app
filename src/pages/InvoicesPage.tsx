@@ -6,7 +6,7 @@ import InvoiceForm from "../components/InvoiceForm";
 import Loader from "../components/Loader";
 import ErrorState from "../components/ErrorState";
 import { useInvoicesQuery, useCreateInvoice } from "../hooks/useInvoicesApi";
-import type { Invoice, InvoiceStatus } from "../types/invoice";
+import type { InvoiceInput, InvoiceStatus } from "../types/invoice";
 
 export default function InvoicesPage() {
   const {
@@ -20,7 +20,7 @@ export default function InvoicesPage() {
   const [filters, setFilters] = useState<InvoiceStatus[]>([]);
   const [showForm, setShowForm] = useState(false);
 
-  function handleAddInvoice(newInvoice: Invoice, clearDraft: () => void) {
+    function handleAddInvoice(newInvoice: InvoiceInput, clearDraft: () => void) {
     createInvoice.mutate(newInvoice, {
       onSuccess: () => {
         clearDraft();

@@ -1,4 +1,4 @@
-import type { Invoice } from "../types/invoice";
+import type { Invoice, InvoiceInput } from "../types/invoice";
 
 const BASE_URL = "http://localhost:3001/invoices";
 
@@ -20,6 +20,7 @@ async function handleResponse<T>(res: Response): Promise<T> {
 
 export async function getInvoices(): Promise<Invoice[]> {
   const res = await fetch(BASE_URL);
+
   const invoices = await handleResponse<Invoice[]>(res);
   return invoices.reverse();
 }
@@ -29,11 +30,20 @@ export async function getInvoice(id: string): Promise<Invoice> {
   return handleResponse<Invoice>(res);
 }
 
-export async function createInvoice(invoice: Invoice): Promise<Invoice> {
+function nextInvoiceNumber(invoices: Invoice[]): string {
+  const numbers = invoices
+    .map((inv) => Number((inv.invoiceNumber ?? "").replace(/^JO/, "")))
+    .filter((n) => Number.isFinite(n));
+  return `JO${Math.max(1000, ...numbers) + 1}`;
+}
+
+export async function createInvoice(input: InvoiceInput): Promise<Invoice> {
+  const invoices = await getInvoices();
+  const invoiceNumber = nextInvoiceNumber(invoices);
   const res = await fetch(BASE_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(invoice),
+    body: JSON.stringify({ ...input, invoiceNumber }),
   });
   return handleResponse<Invoice>(res);
 }

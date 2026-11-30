@@ -26,7 +26,7 @@ export default function InvoiceCard({ invoice }: { invoice: Invoice }) {
     >
       <h3 className="font-bold md:w-20">
         <span className="text-muted-2">#</span>
-        {invoice.id}
+        {invoice.invoiceNumber}
       </h3>
       <p className="col-start-1 row-start-2 text-muted md:w-32.5">
         Due {formatDate(invoice.paymentDue)}
